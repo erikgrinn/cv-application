@@ -1,0 +1,11 @@
+.headerContact {
+  text-align: center;
+}
+
+form legend {
+  text-align: center;
+}
+
+form fieldset {
+  border-color: teal;
+}
