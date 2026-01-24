@@ -27,13 +27,13 @@ export default function Education({ educations, setEducations, isLocked, setIsLo
   // Add a new empty education entry
   function handleRemoveField() {
     if (educations.length === 1 && buttonText === "Edit") {
-      setButtonText("Lock")
-      setIsLocked({...isLocked, lockedEdu: false }) 
-    } 
+      setButtonText("Lock");
+      setIsLocked({ ...isLocked, lockedEdu: false });
+    }
     // else if (educations.length === 1 && isLocked.lockedEdu === true) {
     //   setIsLocked({...isLocked, lockedEdu: false })
     // }
-    
+
     setEducations(educations.slice(0, -1)); // slice makes a new array
     // setEducations([...educations].slice(0, -1));
   }
@@ -45,65 +45,63 @@ export default function Education({ educations, setEducations, isLocked, setIsLo
 
   return (
     <>
-      <form>
-        <fieldset style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-          <legend>Education</legend>
-          {educations.map((edu, idx) => (
-            <div key={idx}>
-              <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <input
-                  type="text"
-                  name="eduUniversity"
-                  value={edu.eduUniversity}
-                  placeholder="College/University"
-                  onChange={(e) => handleInputChange(e, idx)}
-                  required
-                  disabled={isLocked.lockedEdu}
-                />
-                <input
-                  type="text"
-                  name="eduLocation"
-                  value={edu.eduLocation}
-                  placeholder="Location"
-                  onChange={(e) => handleInputChange(e, idx)}
-                  required
-                  disabled={isLocked.lockedEdu}
-                />
-              </div>
-              <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <input
-                  type="text"
-                  name="eduMajor"
-                  value={edu.eduMajor}
-                  placeholder="Degree"
-                  onChange={(e) => handleInputChange(e, idx)}
-                  required
-                  disabled={isLocked.lockedEdu}
-                />
-                <input
-                  type="date"
-                  name="eduDate"
-                  value={edu.eduDate}
-                  onChange={(e) => handleInputChange(e, idx)}
-                  required
-                  disabled={isLocked.lockedEdu}
-                />
-              </div>
+      <fieldset style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+        <legend>Education</legend>
+        {educations.map((edu, idx) => (
+          <div key={idx}>
+            <div style={{ display: "flex", justifyContent: "space-between" }}>
+              <input
+                type="text"
+                name="eduUniversity"
+                value={edu.eduUniversity}
+                placeholder="College/University"
+                onChange={(e) => handleInputChange(e, idx)}
+                required
+                disabled={isLocked.lockedEdu}
+              />
+              <input
+                type="text"
+                name="eduLocation"
+                value={edu.eduLocation}
+                placeholder="Location"
+                onChange={(e) => handleInputChange(e, idx)}
+                required
+                disabled={isLocked.lockedEdu}
+              />
             </div>
-          ))}
-          <div style={{ display: "flex", gap: 4 }}>
-            <button style={{ flex: 1 }} type="button" onClick={handleAddField}>
-              Add
-            </button>
-            <button style={{ flex: 1 }} type="button" onClick={handleRemoveField} disabled={educations.length === 0}>
-              Remove
-            </button>
-            <button style={{ flex: 1 }} type="button" onClick={handleClick} disabled={educations.length === 0}>
-              {buttonText}
-            </button>
+            <div style={{ display: "flex", justifyContent: "space-between" }}>
+              <input
+                type="text"
+                name="eduMajor"
+                value={edu.eduMajor}
+                placeholder="Degree"
+                onChange={(e) => handleInputChange(e, idx)}
+                required
+                disabled={isLocked.lockedEdu}
+              />
+              <input
+                type="date"
+                name="eduDate"
+                value={edu.eduDate}
+                onChange={(e) => handleInputChange(e, idx)}
+                required
+                disabled={isLocked.lockedEdu}
+              />
+            </div>
           </div>
-        </fieldset>
-      </form>
+        ))}
+        <div style={{ display: "flex", gap: 4 }}>
+          <button style={{ flex: 1 }} type="button" onClick={handleAddField}>
+            Add
+          </button>
+          <button style={{ flex: 1 }} type="button" onClick={handleRemoveField} disabled={educations.length === 0}>
+            Remove
+          </button>
+          <button style={{ flex: 1 }} type="button" onClick={handleClick} disabled={educations.length === 0}>
+            {buttonText}
+          </button>
+        </div>
+      </fieldset>
     </>
   );
 }

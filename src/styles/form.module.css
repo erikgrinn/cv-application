@@ -1,11 +1,11 @@
-form legend {
+.contact {
   text-align: center;
 }
 
-form fieldset {
+.contact legend {
+  text-align: center;
+}
+
+.contact fieldset {
   border-color: teal;
-}
-
-form.contact {
-  text-align: center;
 }

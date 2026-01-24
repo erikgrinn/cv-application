@@ -41,89 +41,87 @@ export default function Experience({ experiences, setExperiences, isLocked, setI
 
   return (
     <>
-      <form>
-        <fieldset style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-          <legend>Experience</legend>
-          {experiences.map((exp, idx) => (
-            <div key={idx}>
-              <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <input
-                  type="text"
-                  name="expCompany"
-                  value={exp.expCompany}
-                  placeholder="Company"
-                  onChange={(e) => handleInputChange(e, idx)}
-                  required
-                  disabled={isLocked.lockedExp}
-                />
-                <input
-                  type="text"
-                  name="expLocation"
-                  value={exp.expLocation}
-                  placeholder="Location"
-                  onChange={(e) => handleInputChange(e, idx)}
-                  required
-                  disabled={isLocked.lockedExp}
-                />
-              </div>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                {/* align items because of nested date div, otherwise title would be taller
-                default is alignItems "stretch" */}
-                <input
-                  type="text"
-                  name="expTitle"
-                  value={exp.expTitle}
-                  placeholder="Title"
-                  onChange={(e) => handleInputChange(e, idx)}
-                  required
-                  disabled={isLocked.lockedExp}
-                />
-                <div>
-                  <input
-                    type="date"
-                    name="expDate1"
-                    value={exp.expDate1}
-                    onChange={(e) => handleInputChange(e, idx)}
-                    required
-                    disabled={isLocked.lockedExp}
-                  />
-                  <span>-</span>
-                  <input
-                    type="date"
-                    name="expDate2"
-                    value={exp.expDate2}
-                    onChange={(e) => handleInputChange(e, idx)}
-                    required
-                    disabled={isLocked.lockedExp}
-                  />
-                </div>
-              </div>
-              {/* cols is manual and looks exact, but if perfect fit needed then use width */}
-              <textarea
-                rows="10"
-                cols="67"
-                name="expDesc1"
-                value={exp.expDesc1}
+      <fieldset style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+        <legend>Experience</legend>
+        {experiences.map((exp, idx) => (
+          <div key={idx}>
+            <div style={{ display: "flex", justifyContent: "space-between" }}>
+              <input
+                type="text"
+                name="expCompany"
+                value={exp.expCompany}
+                placeholder="Company"
                 onChange={(e) => handleInputChange(e, idx)}
                 required
                 disabled={isLocked.lockedExp}
-                style={{ resize: "none" }}
+              />
+              <input
+                type="text"
+                name="expLocation"
+                value={exp.expLocation}
+                placeholder="Location"
+                onChange={(e) => handleInputChange(e, idx)}
+                required
+                disabled={isLocked.lockedExp}
               />
             </div>
-          ))}
-          <div style={{ display: "flex", gap: 4 }}>
-            <button style={{ flex: 1 }} type="button" onClick={handleAddField}>
-              Add
-            </button>
-            <button style={{ flex: 1 }} type="button" onClick={handleRemoveField} disabled={experiences.length === 0}>
-              Remove
-            </button>
-            <button style={{ flex: 1 }} type="button" onClick={handleClick} disabled={experiences.length === 0}>
-              {buttonText}
-            </button>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              {/* align items because of nested date div, otherwise title would be taller
+                default is alignItems "stretch" */}
+              <input
+                type="text"
+                name="expTitle"
+                value={exp.expTitle}
+                placeholder="Title"
+                onChange={(e) => handleInputChange(e, idx)}
+                required
+                disabled={isLocked.lockedExp}
+              />
+              <div>
+                <input
+                  type="date"
+                  name="expDate1"
+                  value={exp.expDate1}
+                  onChange={(e) => handleInputChange(e, idx)}
+                  required
+                  disabled={isLocked.lockedExp}
+                />
+                <span>-</span>
+                <input
+                  type="date"
+                  name="expDate2"
+                  value={exp.expDate2}
+                  onChange={(e) => handleInputChange(e, idx)}
+                  required
+                  disabled={isLocked.lockedExp}
+                />
+              </div>
+            </div>
+            {/* cols is manual and looks exact, but if perfect fit needed then use width */}
+            <textarea
+              rows="10"
+              cols="67"
+              name="expDesc1"
+              value={exp.expDesc1}
+              onChange={(e) => handleInputChange(e, idx)}
+              required
+              disabled={isLocked.lockedExp}
+              style={{ resize: "none" }}
+            />
           </div>
-        </fieldset>
-      </form>
+        ))}
+        <div style={{ display: "flex", gap: 4 }}>
+          <button style={{ flex: 1 }} type="button" onClick={handleAddField}>
+            Add
+          </button>
+          <button style={{ flex: 1 }} type="button" onClick={handleRemoveField} disabled={experiences.length === 0}>
+            Remove
+          </button>
+          <button style={{ flex: 1 }} type="button" onClick={handleClick} disabled={experiences.length === 0}>
+            {buttonText}
+          </button>
+        </div>
+      </fieldset>
     </>
   );
 }
