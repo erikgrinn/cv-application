@@ -22,7 +22,13 @@ export default function Experience({ experiences, setExperiences, isLocked, setI
 
   // Add a new empty experience entry
   function handleRemoveField() {
-    if (experiences.length === 1 && buttonText === "Edit") setButtonText("Lock");
+    if (experiences.length === 1 && buttonText === "Edit") {
+      setButtonText("Lock");
+      setIsLocked({ ...isLocked, lockedExp: false });
+    }
+    // else if (experiences.length === 1 && isLocked.lockedExp === true) {
+    //   setIsLocked({ ...isLocked, lockedExp: false });
+    // }
 
     setExperiences(experiences.slice(0, -1)); // slice makes a new array
     // setExperiences([...experiences].slice(0, -1));

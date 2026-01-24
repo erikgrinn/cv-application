@@ -26,8 +26,14 @@ export default function Education({ educations, setEducations, isLocked, setIsLo
 
   // Add a new empty education entry
   function handleRemoveField() {
-    if (educations.length === 1 && buttonText === "Edit") setButtonText("Lock");
-
+    if (educations.length === 1 && buttonText === "Edit") {
+      setButtonText("Lock")
+      setIsLocked({...isLocked, lockedEdu: false }) 
+    } 
+    // else if (educations.length === 1 && isLocked.lockedEdu === true) {
+    //   setIsLocked({...isLocked, lockedEdu: false })
+    // }
+    
     setEducations(educations.slice(0, -1)); // slice makes a new array
     // setEducations([...educations].slice(0, -1));
   }
