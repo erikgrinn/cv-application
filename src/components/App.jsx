@@ -1,35 +1,42 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// ParentComponent.jsx
+import { useState } from "react";
+import Contact from "./Contact";
+import Education from "./Education";
+import Experience from "./Experience";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [linkedIn, setLinkedIn] = useState("");
+  const [educations, setEducations] = useState([]);
+  const [experiences, setExperiences] = useState([]);
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+      <Contact
+        firstName={firstName}
+        setFirstName={setFirstName}
+        lastName={lastName}
+        setLastName={setLastName}
+        email={email}
+        setEmail={setEmail}
+        phoneNumber={phoneNumber}
+        setPhoneNumber={setPhoneNumber}
+        linkedIn={linkedIn}
+        setLinkedIn={setLinkedIn}
+      />
+      <hr />
+      <Education educations={educations} setEducations={setEducations} />
+      <hr />
+      <Experience experiences={experiences} setExperiences={setExperiences} />
 
-export default App
+      <div style={{ display: "flex", gap: 4, marginTop: 12 }}>
+        <button style={{ flex: 1 }} type="submit">
+          Submit
+        </button>
+      </div>
+    </>
+  );
+}

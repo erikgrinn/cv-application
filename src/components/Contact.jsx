@@ -1,16 +1,34 @@
 import { useState } from "react";
 import styles from "../styles/form.module.css";
 
-export default function HeaderContact() {
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phoneNumber, setPhoneNumber] = useState("");
-  const [linkedIn, setLinkedIn] = useState("");
+export default function Contact({
+  firstName,
+  setFirstName,
+  lastName,
+  setLastName,
+  email,
+  setEmail,
+  phoneNumber,
+  setPhoneNumber,
+  linkedIn,
+  setLinkedIn
+}) {
+  // const [firstName, setFirstName] = useState("");
+  // const [lastName, setLastName] = useState("");
+  // const [email, setEmail] = useState("");
+  // const [phoneNumber, setPhoneNumber] = useState("");
+  // const [linkedIn, setLinkedIn] = useState("");
+  const [isLocked, setIsLocked] = useState(false);
+  const [buttonText, setButtonText] = useState("Lock");
+
+  function handleClick() {
+    isLocked ? setIsLocked(false) : setIsLocked(true);
+    buttonText == "Lock" ? setButtonText("Edit") : setButtonText("Lock")
+  }
 
   return (
     <>
-      <form action="#" method="post" className={styles.headerContact}>
+      <form className={styles.contact}>
         <fieldset>
           <legend>Contact</legend>
           {/* <label htmlFor="firstName">First Name: </label> */}
@@ -21,6 +39,7 @@ export default function HeaderContact() {
             placeholder="John"
             onChange={(event) => setFirstName(event.target.value)}
             required
+            disabled={isLocked}
           />
           <input
             type="text"
@@ -29,6 +48,7 @@ export default function HeaderContact() {
             placeholder="Doe"
             onChange={(event) => setLastName(event.target.value)}
             required
+            disabled={isLocked}
           />
           <br />
           <input
@@ -38,6 +58,7 @@ export default function HeaderContact() {
             placeholder="johndoe@example.com"
             onChange={(event) => setEmail(event.target.value)}
             required
+            disabled={isLocked}
             // autoComplete=""
           />
           {/* TODO */}
@@ -49,6 +70,7 @@ export default function HeaderContact() {
             placeholder="123-456-7890"
             onChange={(event) => setPhoneNumber(event.target.value)}
             required
+            disabled={isLocked}
           />
           <input
             type="url"
@@ -58,7 +80,14 @@ export default function HeaderContact() {
             pattern="https://.*"
             onChange={(event) => setLinkedIn(event.target.value)}
             required
+            disabled={isLocked}
           />
+
+          <div style={{ display: "flex", gap: 4, marginTop: 12 }}>
+            <button style={{ flex: 1 }} type="button" onClick={handleClick}>
+              {buttonText}
+            </button>
+          </div>
         </fieldset>
       </form>
     </>

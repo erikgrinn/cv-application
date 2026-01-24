@@ -1,9 +1,10 @@
 import { useState } from "react";
 import "../styles/form.module.css";
 
-export default function Experience() {
-  // Start with one education entry
-  const [experiences, setExperiences] = useState([]);
+export default function Experience({experiences, setExperiences}) {
+//   const [experiences, setExperiences] = useState([]);
+  const [isLocked, setIsLocked] = useState(false);
+  const [buttonText, setButtonText] = useState("Lock");
 
   // Update a specific field for a specific education entry
   function handleInputChange(event, idx) {
@@ -13,7 +14,7 @@ export default function Experience() {
     setExperiences(newExperiences);
   }
 
-  // Add a new empty education entry
+  // Add a new empty experience entry
   function handleAddField() {
     setExperiences([
       ...experiences,
@@ -21,10 +22,15 @@ export default function Experience() {
     ]);
   }
 
-  // Add a new empty education entry
+  // Add a new empty experience entry
   function handleRemoveField() {
     setExperiences(experiences.slice(0, -1)); // slice makes a new array
     // setExperiences([...experiences].slice(0, -1));
+  }
+
+  function handleClick() {
+    isLocked ? setIsLocked(false) : setIsLocked(true);
+    buttonText == "Lock" ? setButtonText("Edit") : setButtonText("Lock");
   }
 
   return (
@@ -42,6 +48,7 @@ export default function Experience() {
                   placeholder="Company"
                   onChange={(e) => handleInputChange(e, idx)}
                   required
+                  disabled={isLocked}
                 />
                 <input
                   type="text"
@@ -50,9 +57,12 @@ export default function Experience() {
                   placeholder="Location"
                   onChange={(e) => handleInputChange(e, idx)}
                   required
+                  disabled={isLocked}
                 />
               </div>
-              <div style={{ display: "flex", justifyContent: "space-between" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                {/* align items because of nested date div, otherwise title would be taller
+                default is alignItems "stretch" */}
                 <input
                   type="text"
                   name="expTitle"
@@ -60,6 +70,7 @@ export default function Experience() {
                   placeholder="Title"
                   onChange={(e) => handleInputChange(e, idx)}
                   required
+                  disabled={isLocked}
                 />
                 <div>
                   <input
@@ -68,6 +79,7 @@ export default function Experience() {
                     value={exp.expDate1}
                     onChange={(e) => handleInputChange(e, idx)}
                     required
+                    disabled={isLocked}
                   />
                   <span>-</span>
                   <input
@@ -76,9 +88,20 @@ export default function Experience() {
                     value={exp.expDate2}
                     onChange={(e) => handleInputChange(e, idx)}
                     required
+                    disabled={isLocked}
                   />
                 </div>
               </div>
+              {/* cols is manual and looks exact, but if perfect fit needed then use width */}
+              <textarea
+                rows="10"
+                cols="67"
+                name="expDesc1"
+                value={exp.expDesc1}
+                onChange={(e) => handleInputChange(e, idx)}
+                required
+                disabled={isLocked}
+              />
             </div>
           ))}
           <div style={{ display: "flex", gap: 4 }}>
@@ -87,6 +110,9 @@ export default function Experience() {
             </button>
             <button style={{ flex: 1 }} type="button" onClick={handleRemoveField}>
               Remove
+            </button>
+            <button style={{ flex: 1 }} type="button" onClick={handleClick}>
+              {buttonText}
             </button>
           </div>
         </fieldset>
