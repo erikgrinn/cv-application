@@ -1,8 +1,8 @@
 import { useState } from "react";
 import "../styles/form.module.css";
 
-export default function Experience({experiences, setExperiences}) {
-//   const [experiences, setExperiences] = useState([]);
+export default function Experience({ experiences, setExperiences }) {
+  //   const [experiences, setExperiences] = useState([]);
   const [isLocked, setIsLocked] = useState(false);
   const [buttonText, setButtonText] = useState("Lock");
 
@@ -26,6 +26,7 @@ export default function Experience({experiences, setExperiences}) {
   function handleRemoveField() {
     setExperiences(experiences.slice(0, -1)); // slice makes a new array
     // setExperiences([...experiences].slice(0, -1));
+    if (experiences.length === 1 && buttonText === "Edit") setButtonText("Lock");
   }
 
   function handleClick() {
@@ -108,10 +109,10 @@ export default function Experience({experiences, setExperiences}) {
             <button style={{ flex: 1 }} type="button" onClick={handleAddField}>
               Add
             </button>
-            <button style={{ flex: 1 }} type="button" onClick={handleRemoveField}>
+            <button style={{ flex: 1 }} type="button" onClick={handleRemoveField} disabled={experiences.length === 0}>
               Remove
             </button>
-            <button style={{ flex: 1 }} type="button" onClick={handleClick}>
+            <button style={{ flex: 1 }} type="button" onClick={handleClick} disabled={experiences.length === 0}>
               {buttonText}
             </button>
           </div>

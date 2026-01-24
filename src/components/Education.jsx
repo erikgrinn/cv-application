@@ -9,7 +9,7 @@ import { useState } from "react";
 import "../styles/form.module.css";
 
 export default function Education({ educations, setEducations }) {
-  // const [educations, setEducations] = useState([]); 
+  // const [educations, setEducations] = useState([]);
   const [isLocked, setIsLocked] = useState(false);
   const [buttonText, setButtonText] = useState("Lock");
 
@@ -30,6 +30,7 @@ export default function Education({ educations, setEducations }) {
   function handleRemoveField() {
     setEducations(educations.slice(0, -1)); // slice makes a new array
     // setEducations([...educations].slice(0, -1));
+    if (educations.length === 1 && buttonText === "Edit") setButtonText("Lock");
   }
 
   function handleClick() {
@@ -89,10 +90,10 @@ export default function Education({ educations, setEducations }) {
             <button style={{ flex: 1 }} type="button" onClick={handleAddField}>
               Add
             </button>
-            <button style={{ flex: 1 }} type="button" onClick={handleRemoveField}>
+            <button style={{ flex: 1 }} type="button" onClick={handleRemoveField} disabled={educations.length === 0}>
               Remove
             </button>
-            <button style={{ flex: 1 }} type="button" onClick={handleClick}>
+            <button style={{ flex: 1 }} type="button" onClick={handleClick} disabled={educations.length === 0}>
               {buttonText}
             </button>
           </div>
