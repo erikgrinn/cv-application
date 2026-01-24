@@ -12,6 +12,7 @@ export default function App() {
   const [linkedIn, setLinkedIn] = useState("");
   const [educations, setEducations] = useState([]);
   const [experiences, setExperiences] = useState([]);
+  const [isLocked, setIsLocked] = useState({ lockedContact: false, lockedEdu: false, lockedExp: false });
 
   return (
     <>
@@ -26,14 +27,21 @@ export default function App() {
         setPhoneNumber={setPhoneNumber}
         linkedIn={linkedIn}
         setLinkedIn={setLinkedIn}
+        isLocked={isLocked}
+        setIsLocked={setIsLocked}
       />
       <hr />
-      <Education educations={educations} setEducations={setEducations} />
+      <Education educations={educations} setEducations={setEducations} isLocked={isLocked} setIsLocked={setIsLocked} />
       <hr />
-      <Experience experiences={experiences} setExperiences={setExperiences} />
+      <Experience
+        experiences={experiences}
+        setExperiences={setExperiences}
+        isLocked={isLocked}
+        setIsLocked={setIsLocked}
+      />
 
       <div style={{ display: "flex", gap: 4, marginTop: 12 }}>
-        <button style={{ flex: 1 }} type="submit">
+        <button style={{ flex: 1 }} type="submit" disabled={Object.values(isLocked).every(Boolean) === false}>
           Submit
         </button>
       </div>

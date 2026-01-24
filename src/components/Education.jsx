@@ -8,9 +8,7 @@
 import { useState } from "react";
 import "../styles/form.module.css";
 
-export default function Education({ educations, setEducations }) {
-  // const [educations, setEducations] = useState([]);
-  const [isLocked, setIsLocked] = useState(false);
+export default function Education({ educations, setEducations, isLocked, setIsLocked }) {
   const [buttonText, setButtonText] = useState("Lock");
 
   // Update a specific field for a specific education entry
@@ -28,13 +26,14 @@ export default function Education({ educations, setEducations }) {
 
   // Add a new empty education entry
   function handleRemoveField() {
+    if (educations.length === 1 && buttonText === "Edit") setButtonText("Lock");
+
     setEducations(educations.slice(0, -1)); // slice makes a new array
     // setEducations([...educations].slice(0, -1));
-    if (educations.length === 1 && buttonText === "Edit") setButtonText("Lock");
   }
 
   function handleClick() {
-    isLocked ? setIsLocked(false) : setIsLocked(true);
+    isLocked.lockedEdu ? setIsLocked({ ...isLocked, lockedEdu: false }) : setIsLocked({ ...isLocked, lockedEdu: true });
     buttonText == "Lock" ? setButtonText("Edit") : setButtonText("Lock");
   }
 
@@ -53,7 +52,7 @@ export default function Education({ educations, setEducations }) {
                   placeholder="College/University"
                   onChange={(e) => handleInputChange(e, idx)}
                   required
-                  disabled={isLocked}
+                  disabled={isLocked.lockedEdu}
                 />
                 <input
                   type="text"
@@ -62,7 +61,7 @@ export default function Education({ educations, setEducations }) {
                   placeholder="Location"
                   onChange={(e) => handleInputChange(e, idx)}
                   required
-                  disabled={isLocked}
+                  disabled={isLocked.lockedEdu}
                 />
               </div>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
@@ -73,7 +72,7 @@ export default function Education({ educations, setEducations }) {
                   placeholder="Degree"
                   onChange={(e) => handleInputChange(e, idx)}
                   required
-                  disabled={isLocked}
+                  disabled={isLocked.lockedEdu}
                 />
                 <input
                   type="date"
@@ -81,7 +80,7 @@ export default function Education({ educations, setEducations }) {
                   value={edu.eduDate}
                   onChange={(e) => handleInputChange(e, idx)}
                   required
-                  disabled={isLocked}
+                  disabled={isLocked.lockedEdu}
                 />
               </div>
             </div>

@@ -1,9 +1,7 @@
 import { useState } from "react";
 import "../styles/form.module.css";
 
-export default function Experience({ experiences, setExperiences }) {
-  //   const [experiences, setExperiences] = useState([]);
-  const [isLocked, setIsLocked] = useState(false);
+export default function Experience({ experiences, setExperiences, isLocked, setIsLocked }) {
   const [buttonText, setButtonText] = useState("Lock");
 
   // Update a specific field for a specific education entry
@@ -24,13 +22,14 @@ export default function Experience({ experiences, setExperiences }) {
 
   // Add a new empty experience entry
   function handleRemoveField() {
+    if (experiences.length === 1 && buttonText === "Edit") setButtonText("Lock");
+
     setExperiences(experiences.slice(0, -1)); // slice makes a new array
     // setExperiences([...experiences].slice(0, -1));
-    if (experiences.length === 1 && buttonText === "Edit") setButtonText("Lock");
   }
 
   function handleClick() {
-    isLocked ? setIsLocked(false) : setIsLocked(true);
+    isLocked.lockedExp ? setIsLocked({ ...isLocked, lockedExp: false }) : setIsLocked({ ...isLocked, lockedExp: true });
     buttonText == "Lock" ? setButtonText("Edit") : setButtonText("Lock");
   }
 
@@ -49,7 +48,7 @@ export default function Experience({ experiences, setExperiences }) {
                   placeholder="Company"
                   onChange={(e) => handleInputChange(e, idx)}
                   required
-                  disabled={isLocked}
+                  disabled={isLocked.lockedExp}
                 />
                 <input
                   type="text"
@@ -58,7 +57,7 @@ export default function Experience({ experiences, setExperiences }) {
                   placeholder="Location"
                   onChange={(e) => handleInputChange(e, idx)}
                   required
-                  disabled={isLocked}
+                  disabled={isLocked.lockedExp}
                 />
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -71,7 +70,7 @@ export default function Experience({ experiences, setExperiences }) {
                   placeholder="Title"
                   onChange={(e) => handleInputChange(e, idx)}
                   required
-                  disabled={isLocked}
+                  disabled={isLocked.lockedExp}
                 />
                 <div>
                   <input
@@ -80,7 +79,7 @@ export default function Experience({ experiences, setExperiences }) {
                     value={exp.expDate1}
                     onChange={(e) => handleInputChange(e, idx)}
                     required
-                    disabled={isLocked}
+                    disabled={isLocked.lockedExp}
                   />
                   <span>-</span>
                   <input
@@ -89,7 +88,7 @@ export default function Experience({ experiences, setExperiences }) {
                     value={exp.expDate2}
                     onChange={(e) => handleInputChange(e, idx)}
                     required
-                    disabled={isLocked}
+                    disabled={isLocked.lockedExp}
                   />
                 </div>
               </div>
@@ -101,7 +100,8 @@ export default function Experience({ experiences, setExperiences }) {
                 value={exp.expDesc1}
                 onChange={(e) => handleInputChange(e, idx)}
                 required
-                disabled={isLocked}
+                disabled={isLocked.lockedExp}
+                style={{ resize: "none" }}
               />
             </div>
           ))}

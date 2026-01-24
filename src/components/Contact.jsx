@@ -11,19 +11,18 @@ export default function Contact({
   phoneNumber,
   setPhoneNumber,
   linkedIn,
-  setLinkedIn
+  setLinkedIn,
+  isLocked,
+  setIsLocked,
 }) {
-  // const [firstName, setFirstName] = useState("");
-  // const [lastName, setLastName] = useState("");
-  // const [email, setEmail] = useState("");
-  // const [phoneNumber, setPhoneNumber] = useState("");
-  // const [linkedIn, setLinkedIn] = useState("");
-  const [isLocked, setIsLocked] = useState(false);
   const [buttonText, setButtonText] = useState("Lock");
 
   function handleClick() {
-    isLocked ? setIsLocked(false) : setIsLocked(true);
-    buttonText == "Lock" ? setButtonText("Edit") : setButtonText("Lock")
+    isLocked.lockedContact
+      ? setIsLocked({ ...isLocked, lockedContact: false })
+      : setIsLocked({ ...isLocked, lockedContact: true });
+    buttonText == "Lock" ? setButtonText("Edit") : setButtonText("Lock");
+    // console.log(isLocked);  setState not yet re-renders
   }
 
   return (
@@ -39,7 +38,7 @@ export default function Contact({
             placeholder="John"
             onChange={(event) => setFirstName(event.target.value)}
             required
-            disabled={isLocked}
+            disabled={isLocked.lockedContact}
           />
           <input
             type="text"
@@ -48,7 +47,7 @@ export default function Contact({
             placeholder="Doe"
             onChange={(event) => setLastName(event.target.value)}
             required
-            disabled={isLocked}
+            disabled={isLocked.lockedContact}
           />
           <br />
           <input
@@ -58,7 +57,7 @@ export default function Contact({
             placeholder="johndoe@example.com"
             onChange={(event) => setEmail(event.target.value)}
             required
-            disabled={isLocked}
+            disabled={isLocked.lockedContact}
             // autoComplete=""
           />
           {/* TODO */}
@@ -70,7 +69,7 @@ export default function Contact({
             placeholder="123-456-7890"
             onChange={(event) => setPhoneNumber(event.target.value)}
             required
-            disabled={isLocked}
+            disabled={isLocked.lockedContact}
           />
           <input
             type="url"
@@ -80,7 +79,7 @@ export default function Contact({
             pattern="https://.*"
             onChange={(event) => setLinkedIn(event.target.value)}
             required
-            disabled={isLocked}
+            disabled={isLocked.lockedContact}
           />
 
           <div style={{ display: "flex", gap: 4, marginTop: 12 }}>
