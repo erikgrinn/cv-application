@@ -98,16 +98,16 @@ export default function Experience({ experiences, setExperiences, isLocked, setI
               </div>
             </div>
             {/* cols is manual and looks exact, but if perfect fit needed then use width */}
-            <textarea
-              rows="10"
-              cols="67"
-              name="expDesc1"
-              value={exp.expDesc1}
-              onChange={(e) => handleInputChange(e, idx)}
-              required
-              disabled={isLocked.lockedExp}
-              style={{ resize: "none" }}
-            />
+            <div style={{ display: "flex" }}>
+              <textarea
+                name="expDesc1"
+                value={exp.expDesc1}
+                onChange={(e) => handleInputChange(e, idx)}
+                required
+                disabled={isLocked.lockedExp}
+                style={{ resize: "none", width: "100%", height: 120 }}
+              />
+            </div>
           </div>
         ))}
         <div style={{ display: "flex", gap: 4 }}>
