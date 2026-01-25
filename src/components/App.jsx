@@ -3,6 +3,7 @@ import { useState } from "react";
 import Contact from "./Contact";
 import Education from "./Education";
 import Experience from "./Experience";
+import Wrapper from "./Wrapper";
 
 export default function App() {
   const [firstName, setFirstName] = useState("");
@@ -66,6 +67,10 @@ export default function App() {
             Submit
           </button>
         </div>
+        {/* <Wrapper>
+          <h1>Hello!</h1>
+          <p>This content is passed as children.</p>
+        </Wrapper> */}
       </form>
     </>
   );
